@@ -1,6 +1,15 @@
 import axios from "axios";
 const apiUrl = import.meta.env.VITE_API_URL;
 
+export const getImageUrl = (imagePath) => {
+    if (!imagePath) return '';
+    if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+        return imagePath;
+    }
+    
+    return `${apiUrl}/download/${imagePath}`;
+};
+
 export const postData = async (url, formData) => {
     try {
         

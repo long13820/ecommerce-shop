@@ -5,10 +5,10 @@ import "swiper/css/navigation";
 
 import { Navigation, Autoplay } from "swiper/modules";
 import { MyContext } from "../../App";
+import { getImageUrl } from "../../utils/api";
 
 const HomeSlider = (props) => {
-
-  const context  = useContext(MyContext);
+  const context = useContext(MyContext);
 
   return (
     <div className="homeSlider pb-3 pt-3 lg:pb-5 lg:pt-5 relative z-[99]">
@@ -22,24 +22,24 @@ const HomeSlider = (props) => {
             delay: 2500,
             disableOnInteraction: false,
           }}
-          className="sliderHome"
-        >
-          {
-            props?.data?.length !== 0 && props?.data?.slice()?.reverse()?.map((item, index) => {
-              return (
-                <SwiperSlide key={index}>
-                  <div className="item rounded-[10px] overflow-hidden">
-                    <img
-                      src={item?.images[0]}
-                      alt="Banner slide"
-                      className="w-full"
-                    />
-                  </div>
-                </SwiperSlide>
-              )
-            })
-          }
-
+          className="sliderHome">
+          {props?.data?.length !== 0 &&
+            props?.data
+              ?.slice()
+              ?.reverse()
+              ?.map((item, index) => {
+                return (
+                  <SwiperSlide key={index}>
+                    <div className="item rounded-[10px] overflow-hidden">
+                      <img
+                        src={getImageUrl(item?.images[0])}
+                        alt="Banner slide"
+                        className="w-full"
+                      />
+                    </div>
+                  </SwiperSlide>
+                );
+              })}
         </Swiper>
       </div>
     </div>
